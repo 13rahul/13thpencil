@@ -1,10 +1,10 @@
-/* Shared 13-stroke loader for pages that do not load styles.css */
+/*13p-theme-v2-colour*//* Shared 13-stroke loader for pages that do not load styles.css */
 :root {
-  --paper: #ede5d6;
-  --paper-2: #e2d8c4;
-  --ink: #181a1c;
-  --grey: #5c6268;
-  --eraser: #f4737e;
+  --paper: #F7F5F2;
+  --paper-2: #ECE9E4;
+  --ink: #0A0A0A;
+  --grey: #5E5E5E;
+  --eraser: #F2737D;
   --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --f-text: "Newsreader", "Iowan Old Style", Georgia, serif;
   --pad: clamp(20px, 5vw, 84px);

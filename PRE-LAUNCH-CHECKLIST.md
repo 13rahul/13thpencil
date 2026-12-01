@@ -151,3 +151,4 @@ current form:
 - No build step, package installation or CI pipeline
 - No CDN required, though one will not hurt
 - No npm dependencies to audit or update
+

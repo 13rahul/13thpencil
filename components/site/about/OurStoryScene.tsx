@@ -6,13 +6,6 @@ import { SiteFooter } from "../SiteFooter";
 import { AboutPager } from "./AboutPager";
 import { AboutSubnav } from "./AboutSubnav";
 import { nextAboutLink } from "./about-links";
-import { EmMarks } from "./TextMarks";
-
-const ART_SRC = [
-  { webp: "/assets/img/wall.webp", jpg: "/assets/img/wall.jpg", w: 1600, h: 900 },
-  { webp: "/assets/img/collage.webp", jpg: "/assets/img/collage.jpg", w: 1600, h: 900 },
-];
-
 export function OurStoryScene({
   settings,
   page,
@@ -24,13 +17,10 @@ export function OurStoryScene({
   const [playing, setPlaying] = useState(false);
   const [filmReady, setFilmReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const signRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setLit(true);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sign = signRef.current;
-    if (sign) sign.classList.add("in");
 
     let idleId = 0;
     let timeoutId = 0;
@@ -130,67 +120,6 @@ export function OurStoryScene({
       </section>
 
       <AboutSubnav current="/about/our-story" />
-
-      <section className="letter panel panel--paper" id="letter">
-        <div className="wrap">
-          <blockquote className="letter__quote">
-            <p className="letter__from l">{page.letterFrom}</p>
-            {(page.letterParagraphs || []).map((para, i) => (
-              <p key={i} className="l">
-                <EmMarks text={para} />
-              </p>
-            ))}
-            <p className="l small">{page.letterClosing}</p>
-            <div
-              className="sign"
-              id="sign"
-              ref={(node) => {
-                signRef.current = node;
-              }}
-            >
-              <svg viewBox="0 0 220 120" role="img" aria-label="Signed P K">
-                <path d="M34 100C34 72 36 44 40 24c14-4 30-2 33 10 3 11-9 20-24 21-4 0-7 0-9-1" />
-                <path d="M112 22c-4 26-6 52-6 78" />
-                <path d="M178 26c-20 18-38 32-56 42 16 8 32 20 44 34" />
-              </svg>
-              <span>{page.signLabel}</span>
-            </div>
-          </blockquote>
-        </div>
-      </section>
-
-      <section className="made panel panel--ink">
-        <div className="wrap">
-          <h2 className="made__h rv">{page.madeHeading}</h2>
-          <p className="lede made__lede rv" data-d="1">
-            {page.madeLede}
-          </p>
-          <div className="made__g">
-            {(page.artworks || []).map((art, i) => {
-              const src = ART_SRC[i] || ART_SRC[0]!;
-              return (
-                <figure key={art.caption} className="made__i rv" data-d={i || undefined}>
-                  <picture>
-                    <source srcSet={src.webp} type="image/webp" />
-                    <img
-                      src={src.jpg}
-                      alt={art.alt}
-                      width={src.w}
-                      height={src.h}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                  <figcaption>{art.caption}</figcaption>
-                </figure>
-              );
-            })}
-          </div>
-          <p className="made__note rv" data-d="2">
-            {page.madeNote}
-          </p>
-        </div>
-      </section>
 
       <section className="about-cta panel panel--ink" id="start" style={{ paddingTop: "clamp(20px,4vh,54px)" }}>
         <div className="wrap">

@@ -19,10 +19,15 @@
   if (!loader || !strokes) {
     return;
   }
-  if (document.documentElement.classList.contains("skip-loader")) {
+  var alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(LOADER_SEEN_KEY) === "1";
+  } catch (e) {}
+  if (alreadySeen || document.documentElement.classList.contains("skip-loader")) {
     loader.hidden = true;
     document.body.classList.remove("is-locked");
     if (hero) hero.classList.add("lit");
+    markLoaderSeen();
     return;
   }
 
@@ -125,6 +130,7 @@
   if (reduce) {
     loader.hidden = true;
     if (hero) hero.classList.add("lit");
+    markLoaderSeen();
     return;
   }
 

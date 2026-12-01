@@ -24,8 +24,8 @@ export default function BriefLayout({ children }: { children: ReactNode }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Caveat:wght@500;700&family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet"
       />
-      <link rel="stylesheet" href="/assets/css/loader.css?v=1" />
-      <link rel="stylesheet" href="/assets/css/brief.css?v=1" />
+      <link rel="stylesheet" href="/assets/css/loader.css?v=2" />
+      <link rel="stylesheet" href="/assets/css/brief.css?v=2" />
       {children}
     </>
   );

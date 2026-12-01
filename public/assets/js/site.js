@@ -41,10 +41,13 @@
   function markLoaderSeen(){
     try{ sessionStorage.setItem(LOADER_SEEN_KEY, "1"); }catch(e){}
   }
-  if(loader && strokes && document.documentElement.classList.contains("skip-loader")){
+  var alreadySeen = false;
+  try{ alreadySeen = sessionStorage.getItem(LOADER_SEEN_KEY)==="1"; }catch(e){}
+  if(loader && strokes && (alreadySeen || document.documentElement.classList.contains("skip-loader"))){
     loader.hidden = true;
     document.body.classList.remove("is-locked");
     if(hero) hero.classList.add("lit");
+    markLoaderSeen();
   }else if(loader && strokes){
     markLoaderSeen();
     for(var i=0;i<13;i++){

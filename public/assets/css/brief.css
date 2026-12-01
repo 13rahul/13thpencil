@@ -1,4 +1,4 @@
-
+/*13p-theme-v2-colour*/
 /* ==========================================================================
    13TH PENCIL — START A PROJECT · PROTOTYPE
    One deliberate visual world (graphite ⇄ warm paper), so no light/dark
@@ -6,13 +6,13 @@
    ========================================================================== */
 :root{
   color-scheme: light;
-  --graphite:#141414; --graphite-2:#1E1D1B;
-  --paper:#F4EFE5; --paper-2:#EAE3D5; --paper-3:#FBF8F1;
-  --coral:#FF5A5F;              /* the action colour: strokes, marks, progress */
-  --coral-ink:#B8323A;          /* coral for small text on paper (≈4.9:1) */
-  --coral-soft:#FF8A8E;         /* coral for small text on graphite */
-  --yellow:#E8C547;             /* micro accent, used once */
-  --ink:#141414; --ink-soft:#5E5A52; --rule:rgba(20,20,20,.18);
+  --graphite:#0A0A0A; --graphite-2:#1E1D1B;
+  --paper:#F7F5F2; --paper-2:#EAE3D5; --paper-3:#FBF8F1;
+  --coral:#F2737D;              /* the action colour: strokes, marks, progress */
+  --coral-ink:#B33848;          /* coral for small text on paper (≈4.9:1) */
+  --coral-soft:#F58A92;         /* coral for small text on graphite */
+  --yellow:#E9B949;             /* micro accent, used once */
+  --ink:#0A0A0A; --ink-soft:#5E5E5E; --rule:rgba(20,20,20,.18);
   --grotesk:"Archivo","Helvetica Neue",Arial,sans-serif;
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;

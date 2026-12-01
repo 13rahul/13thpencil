@@ -95,6 +95,72 @@ After that, each GitHub push is the deploy. No zip.
 
 ---
 
+## Staging (client preview next to live)
+
+| Branch | URL | Workflow | Database |
+|---|---|---|---|
+| `main` | https://13thpencil.com (live) | `deploy-hostinger.yml` | live DB |
+| `staging` | https://staging.13thpencil.com (password-protected) | `deploy-staging.yml` | staging DB |
+
+Pushing to `staging` never touches live. Staging asks for a browser login, sends `X-Robots-Tag: noindex, nofollow` on every response, and `/robots.txt` disallows everything.
+
+### One-time setup
+
+1. hPanel → **Domains → Subdomains**: create `staging.13thpencil.com`.
+2. **Websites → Add Website → Node.js web app → Import Git repository** for the subdomain. Use this repo and branch **`staging`**, with the same settings as live (install `npm ci`, build `npm run build`, start `npm run start -- -p $PORT`).
+3. Create a second MySQL database and user, e.g. `thirteenth_pencil_staging`. Never point staging at the live database.
+4. In the staging Node.js app's **Environment** panel:
+
+```
+STAGING=1
+STAGING_USER=13thpencil
+STAGING_PASSWORD=pick-a-password-to-share-with-the-client
+SITE_URL=https://staging.13thpencil.com
+DATABASE_URL=mysql://STAGING_USER:PASSWORD@HOST:3306/STAGING_DATABASE
+AUTH_SECRET=a-different-long-random-secret
+ADMIN_EMAIL=hello@13thpencil.com
+ADMIN_PASSWORD=staging-admin-password
+LEAD_NOTIFY_EMAIL=an-internal-test-inbox@13thpencil.com
+SMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=hello@13thpencil.com
+SMTP_PASS=mailbox-password
+SMTP_FROM=13th Pencil Staging <hello@13thpencil.com>
+```
+
+If `STAGING=1` is set but `STAGING_USER` / `STAGING_PASSWORD` are missing, the whole site stays locked.
+
+5. Over SSH, in the staging app root (`.../staging.13thpencil.com/current/nodejs`), run once:
+
+```bash
+npx prisma migrate deploy
+npm run db:seed
+```
+
+6. GitHub → **Settings → Secrets and variables → Actions**: add `HOSTINGER_STAGING_APP_PATH`, the staging app's upload folder (the staging equivalent of `HOSTINGER_APP_PATH`; the workflow deploys into `$(dirname path)/current/nodejs`). The host, port, username and password secrets are shared with live.
+7. Push to `staging`, or run **Actions → Deploy to Hostinger (staging) → Run workflow**. Click **Restart** once in the staging Node.js app after the first run.
+
+### Day to day
+
+- Work on `staging` and push. The client compares https://13thpencil.com with https://staging.13thpencil.com.
+- After a deploy that adds Prisma migrations, run `npx prisma migrate deploy` in the staging app root.
+
+### Going live
+
+```bash
+git checkout main
+git merge staging
+git push origin main
+```
+
+The live workflow deploys `main`. Run `npx prisma migrate deploy` on the live app if the release includes new migrations.
+
+### Rollback
+
+Run `git revert -m 1 <merge-commit>` on `main` and push; the live workflow redeploys the previous version. Staging is unaffected.
+
+---
+
 ## Hostinger (Node.js web app + GitHub)
 
 1. Create a **private** GitHub repo and push this folder (`main`).

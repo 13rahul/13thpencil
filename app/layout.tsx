@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#181A1C",
+  themeColor: "#0A0A0A",
   viewportFit: "cover",
 };
 
