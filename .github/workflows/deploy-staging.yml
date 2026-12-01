@@ -13,6 +13,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Require staging app path
+        env:
+          STAGING_PATH: ${{ secrets.HOSTINGER_STAGING_APP_PATH }}
+        run: |
+          if [ -z "$STAGING_PATH" ]; then
+            echo "::error::Add the HOSTINGER_STAGING_APP_PATH secret before deploying staging."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
