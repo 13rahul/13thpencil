@@ -305,19 +305,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;line-height:.9;le
   .mband__frame video,.mband__frame img{transform:none;transition:none}
 }
 
-/* ---------- in plain words + questions (crawlable, collapsed by default) ---------- */
+/* ---------- in plain words + questions: title/copy left, FAQs right ---------- */
 .seo{padding-top:clamp(48px,8vh,96px);padding-bottom:clamp(44px,7vh,88px);border-top:1px solid var(--rule-on-ink)}
-.seo__g{display:flex;flex-direction:column;gap:clamp(22px,3.5vh,40px)}
-.seo__l{max-width:none}
-.seo__l h2{font-size:clamp(1.9rem,4vw,3.4rem);line-height:.96;letter-spacing:-.045em;margin-top:.5em;max-width:22ch}
-.seo__r > p{font-family:var(--f-text);font-size:clamp(1.06rem,1.4vw,1.26rem);line-height:1.6;color:var(--dim);margin:0 0 1em;max-width:72ch}
+.seo__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.seo__copy h2{font-size:clamp(1.9rem,4vw,3.4rem);line-height:.96;letter-spacing:-.045em;margin:.5em 0 .7em;max-width:18ch}
+.seo__copy > p.eyebrow{margin:0}
+.seo__r > p{font-family:var(--f-text);font-size:clamp(1.06rem,1.4vw,1.26rem);line-height:1.6;color:var(--dim);margin:0 0 1em;max-width:48ch}
 .seo__r > p:last-child{margin-bottom:0}
 .seo__r > p strong{font-weight:400;color:var(--paper)}
-.faq{margin-top:0;padding-top:clamp(18px,3vh,28px);border-top:1px solid var(--rule-on-ink);
-  display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3.2vw,48px);align-items:start}
-.faq__t{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;
+.faq{margin:0;padding:0;border:0}
+.faq__t{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;
   font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer);
-  margin:0 0 4px}
+  margin:0 0 8px}
 .faq__t a{color:var(--dim-2);letter-spacing:.08em;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 .faq__t a:hover{color:var(--lacquer);border-bottom-color:var(--lacquer)}
 .faq details{border-bottom:1px solid var(--rule-on-ink)}
@@ -334,7 +333,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;line-height:.9;le
 .faq details[open] > div{animation:faqIn .5s cubic-bezier(.16,1,.3,1)}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .faq details p{font-family:var(--f-text);font-size:1.02rem;line-height:1.55;color:var(--dim);margin:0;max-width:62ch}
-@media (max-width:760px){.faq{grid-template-columns:1fr}}
+@media (max-width:900px){.seo__g{grid-template-columns:1fr;gap:clamp(22px,4vh,36px)}.seo__copy h2{max-width:22ch}}
 @media (prefers-reduced-motion: reduce){.faq details[open] > div{animation:none}}
 
 .sfoot{border-top:1px solid var(--rule-on-ink);margin-top:clamp(44px,7vh,90px);padding-top:clamp(30px,5vh,56px)}
@@ -892,12 +891,15 @@ a.pg-card:hover{border-color:var(--lacquer);transform:translateY(-3px)}
 
 <section class="seo panel atm-grain atm-well atm-glow" aria-labelledby="seoH">
   <div class="wrap seo__g">
-    <div class="seo__l rv"><p class="eyebrow"><b>&bull;</b> In plain words</p><h2 id="seoH">Brand strategy and positioning, in plain words.</h2></div>
-    <div class="seo__r rv" data-d="1">
+    <div class="seo__copy rv">
+      <p class="eyebrow"><b>&bull;</b> In plain words</p>
+      <h2 id="seoH">Brand strategy and positioning, in plain words.</h2>
+      <div class="seo__r">
         <p><strong>Brand strategy</strong> decides what a company stands for, who it is for and why anyone should choose it over the obvious alternative. Everything else, the name, the logo, the campaign, the website, is easier and cheaper to get right once that is settled.</p>
         <p>Our strategy work starts by reading the category the way a customer meets it: every competitor&rsquo;s own words, side by side, until the pattern shows. The gap is usually the thing everyone has quietly agreed not to say. From there we build a <strong>brand positioning</strong>, the structure underneath it (<strong>brand architecture</strong>, naming, what gets a line and what disappears) and a <strong>verbal identity</strong> your team can use on a Monday morning. Based in India, we work with brands worldwide.</p>
+      </div>
     </div>
-    <div class="faq rv" data-d="2">
+    <div class="faq rv" data-d="1">
       <h3 class="faq__t"><span>Questions people ask</span><a href="/faq">See all FAQs &rarr;</a></h3>
       <details><summary>What is included in a brand strategy project?</summary><div><p>Typically a category and competitor audit, a positioning statement, brand architecture, naming where it is needed, messaging and tone of voice, and a short guide your team can actually use. The exact mix depends on where the business is and what decision the strategy has to support.</p></div></details>
       <details><summary>Is 13th Pencil a branding agency?</summary><div><p>Not in the usual sense. 13th Pencil is a creative and innovation company: strategy, creative studio work, AI and brand experiences under one roof, so the thinking does not get lost in the hand-offs between them.</p></div></details>
