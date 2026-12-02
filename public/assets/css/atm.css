@@ -210,20 +210,9 @@
   mix-blend-mode:multiply;
 }
 
-/* Keep content above grain (skip absolute overlays — they must not enter normal flow).
-   Sticky scroll-scene pins are excluded so the page's own position:sticky wins. */
-.atm-glow > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
-.atm-grain > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
-.hero.atm-glow > *,
-.srail.atm-glow > *,
-.work.atm-grain > *,
-.principle.atm-grain > *,
-.film.atm-glow > *{
-  position:relative;
-  z-index:1;
-}
-.desk.atm-glow > *:not(.trail):not(.plane):not(.origami):not(.desk__copy),
-.desk.atm-grain > *:not(.trail):not(.plane):not(.origami):not(.desk__copy){
+/* Keep content above grain. Zero specificity on purpose: any position the page sets
+   (absolute overlays like the hero bars and film video, sticky scroll pins) must win. */
+:where(.atm-glow, .atm-grain) > :where(:not(.trail, .plane, .origami)){
   position:relative;
   z-index:1;
 }
