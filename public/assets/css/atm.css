@@ -1,0 +1,518 @@
+/* 13th Pencil — studio materials (not glow-kit)
+   Direction: Creative / Portfolio. Brand tokens only.
+   Materials: graphite ink, kraft paper, eraser, lacquer tip, drawn hairline. */
+
+:root{
+  /* Material-only vars; colors come from styles.css tokens */
+  --atm-graphite:#141210;
+  --atm-graphite-cool:#101112;
+  --atm-kraft:#EFE6D8;
+  --atm-paper-cool:var(--paper-2, #ECEAE6);
+  --atm-grain:.07;
+  /* Back-compat aliases → shared tokens */
+  --atm-ink:var(--ink, #0A0A0A);
+  --atm-paper:var(--paper, #F7F5F2);
+  --atm-eraser:var(--eraser, #F2737D);
+  --atm-lacquer:var(--lacquer, #E9B949);
+  --atm-rule:var(--rule, rgba(10,10,10,.14));
+  --atm-rule-ink:var(--rule-on-ink, rgba(247,245,242,.14));
+}
+
+/* ---------- Anti-slop chrome (frontend-design tells) ---------- */
+/* Softer eyebrows: less tracked-out ALL-CAPS shout */
+.eyebrow,
+.film__k,
+.desk .eyebrow,
+.sfoot__h{
+  letter-spacing:.08em !important;
+  font-weight:500 !important;
+  font-size:.72rem !important;
+  opacity:.78;
+}
+.panel--ink .eyebrow,
+.film__k,
+.desk .eyebrow{ opacity:.7; }
+
+/* One primary CTA — demote ghost to text link */
+.hero__ctas .ghost{
+  border:0 !important;
+  background:transparent !important;
+  padding:.35em .15em !important;
+  border-radius:0 !important;
+  text-decoration:underline;
+  text-underline-offset:.28em;
+  text-decoration-thickness:1px;
+  color:var(--paper) !important;
+}
+.hero__ctas .ghost:hover{
+  background:transparent !important;
+  color:var(--atm-eraser) !important;
+  border:0 !important;
+}
+.go i,
+.rc__go i{ opacity:.45; font-style:normal; }
+.go:hover i,
+.rc__go:hover i{ opacity:1; }
+
+/* ---------- Section materials: one accent moment each ---------- */
+
+/* HERO — warm graphite + single eraser bloom (the 13th tip) */
+.hero.atm-glow,
+.hero.atm-grain{
+  background:
+    radial-gradient(ellipse 70% 55% at 8% 70%, rgba(242,115,125,.34), transparent 58%),
+    linear-gradient(165deg, #161310 0%, var(--atm-graphite) 45%, #0A0A0A 100%) !important;
+}
+.hero.atm-glow::after,
+.hero.atm-grain::after{ display:none !important; content:none !important; }
+
+/* FILM — cinematic bottom scrim only (legible copy, no rainbow) */
+.film.atm-glow,
+.film.atm-grain{ isolation:isolate; }
+.film.atm-glow::after,
+.film.atm-grain::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  width:auto;
+  height:auto;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,.28) 42%, transparent 68%),
+    linear-gradient(180deg, transparent 40%, rgba(10,8,6,.78) 100%) !important;
+  opacity:1;
+  mix-blend-mode:normal;
+}
+.film.atm-glow .film__bar,
+.film.atm-grain .film__bar{ z-index:1; }
+.film.atm-glow .film__in,
+.film.atm-grain .film__in{ z-index:3; }
+
+/* MARQUEE — kraft strip with pencil rule */
+.marquee.atm-band{
+  background:var(--atm-kraft) !important;
+  border-top:1px solid rgba(10,10,10,.18) !important;
+  border-bottom:2px solid var(--atm-eraser) !important;
+  box-shadow:none !important;
+}
+
+/* CAPABILITIES (srail) — cool graphite + lacquer pencil edge */
+.srail.atm-lit,
+.srail.atm-glow,
+.srail.atm-grain,
+.cases.atm-lit,
+.wi.atm-lit,
+.wi.atm-glow{
+  background:
+    linear-gradient(180deg, var(--atm-graphite-cool) 0%, #0A0A0A 100%) !important;
+  box-shadow:inset 3px 0 0 0 var(--atm-lacquer) !important;
+}
+.srail.atm-glow::after,
+.wi.atm-glow::after,
+.cases.atm-lit::after{ display:none !important; content:none !important; }
+
+/* WORK — warm kraft + ruled paper, coral tip only at top-right */
+.work.panel.atm-well,
+.work.panel.atm-grain,
+.work.atm-well,
+.work.atm-grain{
+  background:
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgba(242,115,125,.16), transparent 55%),
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(10,10,10,.045) 31px,
+      rgba(10,10,10,.045) 32px
+    ),
+    linear-gradient(180deg, #F3E9DA 0%, var(--atm-kraft) 50%, #E8DCC8 100%) !important;
+  box-shadow:none !important;
+  border-top:none;
+}
+.work.atm-glow::after{ display:none !important; content:none !important; }
+
+/* PRINCIPLE — cooler paper, lacquer moment, no coral twin */
+.principle.atm-well,
+.principle.atm-grain,
+.hw.atm-well,
+.hw.atm-grain{
+  background:
+    radial-gradient(ellipse 50% 35% at 0% 0%, rgba(233,185,73,.14), transparent 55%),
+    linear-gradient(185deg, #F8F6F2 0%, var(--atm-paper) 55%, var(--atm-paper-cool) 100%) !important;
+  box-shadow:none !important;
+  border-top:1px solid var(--atm-rule);
+}
+.principle.atm-glow::after{ display:none !important; content:none !important; }
+
+/* DESK — lamp glow (lacquer) over graphite desk */
+.desk.atm-glow,
+.desk.atm-grain{
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 18%, rgba(233,185,73,.22), transparent 55%),
+    linear-gradient(160deg, #151210 0%, #0E0C0A 55%, #12100E 100%) !important;
+}
+.desk.atm-glow::after{ display:none !important; content:none !important; }
+
+/* SEO / cases ink wells */
+.seo.atm-well,
+.seo.atm-grain{
+  background:linear-gradient(180deg, #12100E 0%, #0A0A0A 100%) !important;
+  box-shadow:inset 0 1px 0 var(--atm-rule-ink);
+  border-top:1px solid rgba(242,115,125,.25);
+}
+
+/* ---------- Quiet grain (material, not Instagram filter) ---------- */
+.atm-grain,
+.panel.atm-grain,
+.hero.atm-grain,
+.desk.atm-grain,
+.seo.atm-grain,
+.wi.atm-grain,
+.cases.atm-grain,
+.work.atm-grain,
+.principle.atm-grain,
+.srail.atm-grain,
+.film.atm-grain,
+.hw.atm-grain{
+  isolation:isolate;
+  position:relative;
+}
+.atm-grain::before,
+.panel.atm-grain::before,
+.hero.atm-grain::before,
+.desk.atm-grain::before{
+  z-index:0;
+  opacity:.045;
+  mix-blend-mode:soft-light;
+}
+.seo.atm-grain::before,
+.wi.atm-grain::before,
+.cases.atm-grain::before,
+.work.atm-grain::before,
+.principle.atm-grain::before,
+.srail.atm-grain::before,
+.film.atm-grain::before,
+.hw.atm-grain::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:4;
+  opacity:var(--atm-grain);
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.work.atm-grain::before,
+.principle.atm-grain::before,
+.hw.atm-grain::before{
+  opacity:.05;
+  mix-blend-mode:multiply;
+}
+
+/* Keep content above grain (skip absolute overlays — they must not enter normal flow).
+   Sticky scroll-scene pins are excluded so the page's own position:sticky wins. */
+.atm-glow > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
+.atm-grain > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
+.hero.atm-glow > *,
+.srail.atm-glow > *,
+.work.atm-grain > *,
+.principle.atm-grain > *,
+.film.atm-glow > *{
+  position:relative;
+  z-index:1;
+}
+.desk.atm-glow > *:not(.trail):not(.plane):not(.origami):not(.desk__copy),
+.desk.atm-grain > *:not(.trail):not(.plane):not(.origami):not(.desk__copy){
+  position:relative;
+  z-index:1;
+}
+.film.atm-glow .film__in{ z-index:3; }
+
+/* ---------- Media / tilt: restraint ---------- */
+[data-depth],
+.atm-media{
+  display:block;
+  overflow:hidden;
+}
+.tile .atm-media,
+.tile [data-depth]{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.tile .atm-media img,
+.tile .atm-media picture,
+.tile .atm-media video,
+.tile [data-depth] img,
+.tile [data-depth] picture,
+.tile [data-depth] video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.hm.atm-media,
+.hm[data-depth]{ overflow:hidden; }
+
+[data-depth] img,
+[data-depth] video,
+[data-depth] picture,
+.atm-media img,
+.atm-media video,
+.atm-media picture{
+  transform:scale(1.04);
+  transform-origin:center center;
+}
+
+[data-tilt]{
+  transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s cubic-bezier(.16,1,.3,1);
+}
+[data-tilt]:hover{
+  box-shadow:0 18px 40px rgba(0,0,0,.28);
+}
+.cs[data-tilt]:hover,
+.tile[data-tilt]:hover,
+.door[data-tilt]:hover,
+.rc[data-tilt]:hover{
+  transform:translateY(-5px);
+}
+.cs[data-tilt] .cs__m img,
+.tile[data-tilt] img,
+.tile[data-tilt] picture{
+  transition:transform .9s cubic-bezier(.16,1,.3,1);
+}
+.cs[data-tilt]:hover .cs__m img,
+.tile[data-tilt]:hover img,
+.tile[data-tilt]:hover picture{
+  transform:scale(1.05);
+}
+
+/* Work tiles: kraft shadow, eraser hairline — not SaaS dual shadow+border */
+.work .tile[data-tilt]{
+  box-shadow:0 8px 24px rgba(10,10,10,.10);
+  outline:1px solid rgba(10,10,10,.08);
+  outline-offset:-1px;
+}
+.work .tile[data-tilt]:hover{
+  box-shadow:0 20px 44px rgba(10,10,10,.16);
+  outline-color:rgba(178,56,72,.35);
+}
+.cases .cs[data-tilt]{
+  box-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+.srail .rc{
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
+  outline:1px solid rgba(247,245,242,.08);
+  outline-offset:-1px;
+}
+
+/* Asymmetric section padding rhythm */
+.work.atm-well{ padding-top:clamp(96px,16vh,200px) !important; }
+.principle.atm-well{ padding-top:clamp(64px,10vh,120px) !important; }
+
+@media (max-width:760px){
+  :root{ --atm-grain:.05; }
+  [data-tilt]:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(0,0,0,.24);
+  }
+  .srail.atm-lit,
+  .wi.atm-lit,
+  .cases.atm-lit{
+    box-shadow:inset 2px 0 0 0 var(--atm-lacquer) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  [data-tilt],
+  [data-tilt]:hover,
+  [data-depth] img,
+  [data-depth] video,
+  [data-depth] picture,
+  .atm-media img,
+  .cs[data-tilt] .cs__m img,
+  .tile[data-tilt] img{
+    transform:none !important;
+    transition:none !important;
+  }
+  [data-tilt]:hover{ box-shadow:none; }
+}
+
+/* Lacquer edge as border (inside clip), not inset glow */
+.srail.atm-lit,
+.srail.atm-glow,
+.srail.atm-grain{
+  box-shadow:none;
+  border-left:3px solid var(--atm-lacquer);
+}
+
+/* Breathe between rail and work — keep sticky cards above the next section */
+.srail{
+  padding-bottom:clamp(48px,8vh,96px);
+  position:relative;
+  z-index:2;
+}
+.work.atm-well,
+.work.panel.atm-well{
+  padding-top:clamp(72px,12vh,160px);
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+}
+
+/* ---------- Interior pages (pricing, FAQ, markets, insights…) ---------- */
+/* Heroes share home graphite + eraser bloom */
+.pg-hero.atm-glow,
+.pg-hero.atm-grain,
+.np-hero.atm-glow,
+.np-hero.atm-grain,
+.cx-hero.atm-glow,
+.cx-hero.atm-grain,
+.ti.atm-glow,
+.ti.atm-grain,
+.ct.atm-glow,
+.ct.atm-grain,
+.e4.atm-glow,
+.e4.atm-grain{
+  background:
+    radial-gradient(ellipse 70% 55% at 8% 70%, rgba(242,115,125,.34), transparent 58%),
+    linear-gradient(165deg, #161310 0%, var(--atm-graphite) 45%, #0A0A0A 100%) !important;
+}
+.pg-hero.atm-glow::after,
+.pg-hero.atm-grain::after,
+.np-hero.atm-glow::after,
+.np-hero.atm-grain::after,
+.cx-hero.atm-glow::after,
+.cx-hero.atm-grain::after,
+.ti.atm-glow::after,
+.ti.atm-grain::after,
+.ct.atm-glow::after,
+.ct.atm-grain::after{
+  display:none !important;
+  content:none !important;
+}
+
+/* Ink body sections — cool graphite well */
+.pg-sec.atm-glow:not(.pg-sec--paper),
+.pg-sec.atm-grain:not(.pg-sec--paper),
+.notes.atm-glow,
+.notes.atm-grain,
+.blog-feed.atm-glow,
+.blog-feed.atm-grain,
+.cp.atm-glow,
+.cp.atm-grain,
+.st.atm-glow,
+.st.atm-grain,
+.detail.atm-glow,
+.detail.atm-grain,
+.ihead.atm-glow,
+.ihead.atm-grain,
+.cull.atm-glow,
+.cull.atm-grain,
+.cx-rail.panel--ink.atm-glow,
+.cx-rail.panel--ink.atm-grain{
+  background:
+    linear-gradient(180deg, var(--atm-graphite-cool) 0%, #0A0A0A 100%) !important;
+  box-shadow:none !important;
+}
+
+/* Paper body sections — kraft / cool paper */
+.pg-sec--paper.atm-well,
+.pg-sec--paper.atm-grain,
+.cx-rail--paper.atm-well,
+.cx-rail--paper.atm-grain,
+.wnote.atm-well,
+.wnote.atm-grain,
+.scrub--paper.atm-well,
+.scrub--paper.atm-grain{
+  background:
+    radial-gradient(ellipse 50% 35% at 0% 0%, rgba(233,185,73,.12), transparent 55%),
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(10,10,10,.04) 31px,
+      rgba(10,10,10,.04) 32px
+    ),
+    linear-gradient(185deg, #F8F6F2 0%, var(--atm-kraft) 55%, #E8DCC8 100%) !important;
+  box-shadow:none !important;
+}
+
+/* Case-study / long-form ink bands */
+.hz.atm-grain,
+.ch-wrap.atm-grain,
+.oc.atm-grain,
+.pin.atm-grain,
+.scrub.atm-grain:not(.scrub--paper){
+  background:
+    linear-gradient(180deg, #12100E 0%, #0A0A0A 100%) !important;
+}
+
+/* Grain + stacking for interior sections */
+.pg-hero.atm-grain,
+.np-hero.atm-grain,
+.cx-hero.atm-grain,
+.ti.atm-grain,
+.ct.atm-grain,
+.pg-sec.atm-grain,
+.notes.atm-grain,
+.blog-feed.atm-grain,
+.e4.atm-grain,
+.cp.atm-grain,
+.st.atm-grain,
+.hz.atm-grain,
+.oc.atm-grain{
+  isolation:isolate;
+  position:relative;
+}
+.pg-hero.atm-grain::before,
+.np-hero.atm-grain::before,
+.cx-hero.atm-grain::before,
+.ti.atm-grain::before,
+.ct.atm-grain::before,
+.pg-sec.atm-grain::before,
+.notes.atm-grain::before,
+.blog-feed.atm-grain::before,
+.e4.atm-grain::before,
+.cp.atm-grain::before,
+.st.atm-grain::before,
+.seo.atm-grain::before,
+.desk.atm-grain::before,
+.hz.atm-grain::before,
+.oc.atm-grain::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:4;
+  opacity:var(--atm-grain);
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.pg-sec--paper.atm-grain::before,
+.cx-rail--paper.atm-grain::before,
+.wnote.atm-grain::before{
+  opacity:.05;
+  mix-blend-mode:multiply;
+}
+.pg-hero.atm-glow > *,
+.pg-hero.atm-grain > *,
+.np-hero.atm-glow > *,
+.np-hero.atm-grain > *,
+.cx-hero.atm-glow > *,
+.cx-hero.atm-grain > *,
+.ti.atm-glow > *,
+.ti.atm-grain > *,
+.ct.atm-glow > *,
+.ct.atm-grain > *,
+.pg-sec.atm-glow > *,
+.pg-sec.atm-grain > *,
+.notes.atm-grain > *,
+.blog-feed.atm-grain > *,
+.seo.atm-grain > *{
+  position:relative;
+  z-index:1;
+}

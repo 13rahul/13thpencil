@@ -14,3 +14,7 @@ Thumbs.db
 prisma/*.db
 prisma/*.db-journal
 public/uploads/leads/**
+.playwright-mcp/
+# Separate git checkouts that live inside this folder
+.cursor/skills/ui-design-brain/
+AutoMark/

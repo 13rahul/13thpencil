@@ -11,7 +11,7 @@ export const defaultContent: SiteContent = {
       "A creative and innovation company working across brand and strategy, creative, AI and innovation, experiences and digital growth.",
     ogImage: "https://13thpencil.com/assets/img/og-image.png",
     canonicalUrl: "https://13thpencil.com",
-    themeColor: "#181A1C",
+    themeColor: "#0A0A0A",
     primaryEmail: "hello@13thpencil.com",
     careersEmail: "people@13thpencil.com",
     ctaLabel: "Start a project",

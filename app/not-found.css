@@ -1,4 +1,4 @@
-.nf {
+/*13p-theme-v2-colour*/.nf {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -43,14 +43,14 @@
   font-weight: 600;
   font-size: 1.02rem;
   background: var(--lacquer);
-  color: #181a1c;
+  color: #0A0A0A;
   padding: 0.92em 1.5em;
   border-radius: 100px;
   align-self: flex-start;
   transition: background 0.3s;
 }
 .nf__back:hover {
-  background: #ffc42e;
+  background: #F0C766;
 }
 .nf__foot {
   font-family: var(--f-text);
