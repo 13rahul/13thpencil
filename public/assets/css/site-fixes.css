@@ -1,0 +1,5 @@
+/* Loaded after each page's own CSS and atm.css */
+
+/* Hover ring stays translucent so CTA and menu labels remain readable under it */
+.cursor{transition:width .25s var(--ease),height .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;border:0 solid transparent;box-sizing:border-box}
+.cursor.big{width:52px;height:52px;background:rgba(242,115,125,.14) !important;border:1.5px solid rgba(242,115,125,.55);box-shadow:0 0 0 8px rgba(242,115,125,.06)}

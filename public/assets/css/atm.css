@@ -210,9 +210,10 @@
   mix-blend-mode:multiply;
 }
 
-/* Keep content above grain (skip absolute overlays — they must not enter normal flow) */
-.atm-glow > *,
-.atm-grain > *,
+/* Keep content above grain (skip absolute overlays — they must not enter normal flow).
+   Sticky scroll-scene pins are excluded so the page's own position:sticky wins. */
+.atm-glow > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
+.atm-grain > *:not(:where(.scrub__pin,.hz__pin,.pin__stick,.stage,.desk__copy)),
 .hero.atm-glow > *,
 .srail.atm-glow > *,
 .work.atm-grain > *,
@@ -221,8 +222,8 @@
   position:relative;
   z-index:1;
 }
-.desk.atm-glow > *:not(.trail):not(.plane):not(.origami),
-.desk.atm-grain > *:not(.trail):not(.plane):not(.origami){
+.desk.atm-glow > *:not(.trail):not(.plane):not(.origami):not(.desk__copy),
+.desk.atm-grain > *:not(.trail):not(.plane):not(.origami):not(.desk__copy){
   position:relative;
   z-index:1;
 }

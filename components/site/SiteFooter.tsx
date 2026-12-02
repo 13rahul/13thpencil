@@ -4,6 +4,7 @@ import { Lockup } from "./Lockup";
 const WA_HREF =
   "https://wa.me/910000000000?text=Hi%2013th%20Pencil%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20talk%20about%20a%20project.";
 const BOOKING_HREF = "https://cal.com/13thpencil-placeholder/20min";
+const INSTAGRAM_HREF = "https://www.instagram.com/13thpencil/";
 
 const capabilities = [
   { href: "/capabilities/brand-and-strategy", label: "Brand & Strategy" },
@@ -51,6 +52,16 @@ function BookingIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="sfoot">
@@ -72,6 +83,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <a href={BOOKING_HREF} target="_blank" rel="noopener" data-placeholder="booking" data-loc="footer">
               <BookingIcon />
               <span>Book a call</span>
+            </a>
+            <a href={INSTAGRAM_HREF} target="_blank" rel="noopener" data-loc="footer">
+              <InstagramIcon />
+              <span>Instagram</span>
             </a>
           </p>
         </div>
