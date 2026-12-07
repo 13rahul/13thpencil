@@ -7,8 +7,18 @@ import {
   type LeadFile,
 } from "./leads";
 
-const STUDIO = process.env.LEAD_NOTIFY_EMAIL || "prabu@13thpencil.com";
 const FROM = process.env.SMTP_FROM || "13th Pencil <hello@13thpencil.com>";
+const HELLO = "hello@13thpencil.com";
+
+function studioRecipients() {
+  const configured = (process.env.LEAD_NOTIFY_EMAIL || "prabu@13thpencil.com")
+    .split(/[,\s;]+/)
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  const list = [...configured];
+  if (!list.includes(HELLO)) list.push(HELLO);
+  return list.join(",");
+}
 
 type LeadMail = {
   reference: string;
@@ -72,7 +82,7 @@ async function sendStudioNotice(mailer: Transporter, input: LeadMail) {
 
   await mailer.sendMail({
     from: FROM,
-    to: STUDIO,
+    to: studioRecipients(),
     replyTo: input.email,
     subject: `New brief ${input.reference} — ${input.name}`,
     text: lines.join("\n"),
