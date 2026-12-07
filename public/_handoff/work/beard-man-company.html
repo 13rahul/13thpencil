@@ -383,9 +383,12 @@ body{overflow-x:clip}
 .desk__mail{font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:#F7F5F2;border-bottom:2px solid var(--coral);padding-bottom:.12em}
 .desk__work{margin-top:.3em}
 .desk__go{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:clamp(12px,2vh,18px) 0 0;padding-top:clamp(12px,1.8vh,16px);border-top:1.5px dashed #C9C9C9}
-.desk__send{appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;padding:.1em .15em;font-family:var(--hand);font-weight:700;font-size:1.55rem;line-height:1.1;color:var(--mark);transform:rotate(-1.2deg);transition:color .25s,transform .25s}
+.desk__send{appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:.45em;padding:.28em .85em .32em;font-family:var(--hand);font-weight:700;font-size:1.55rem;line-height:1.1;color:var(--mark);transform:rotate(-1.2deg);transition:color .25s,transform .25s}
+.desk__send::before,.desk__send::after{content:"";position:absolute;inset:-3px -5px;border:2px solid var(--mark);border-radius:42% 58% 48% 52%/52% 45% 55% 48%;pointer-events:none}
+.desk__send::after{inset:-1px -2px -4px -7px;border-width:1.5px;border-radius:48% 52% 55% 45%/45% 55% 48% 52%;transform:rotate(1.5deg);opacity:.75}
 .desk__send:hover{color:#C93C4B;transform:rotate(-2.4deg)}
-.desk__send:focus-visible{outline:2px dashed var(--mark);outline-offset:4px}
+.desk__send:hover::before,.desk__send:hover::after{border-color:#C93C4B}
+.desk__send:focus-visible{outline:2px dashed var(--mark);outline-offset:6px}
 .desk__send svg{width:30px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transition:transform .45s var(--ease-out)}
 .desk__send:hover svg{transform:translateX(5px)}
 .desk__note{margin:0;font-family:var(--hand);font-weight:500;font-size:1.08rem;line-height:1.2;color:#A3A3A3}
