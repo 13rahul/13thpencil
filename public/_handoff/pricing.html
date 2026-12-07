@@ -382,7 +382,7 @@ body{overflow-x:clip}
 .desk__lede{font-family:var(--f-display);font-size:clamp(1.02rem,1.25vw,1.15rem);line-height:1.6;color:#B5B5B5;margin:0 0 1.3em;max-width:34ch}
 .desk__mail{font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:#F7F5F2;border-bottom:2px solid var(--coral);padding-bottom:.12em}
 .desk__work{margin-top:.3em}
-.desk__go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.desk__go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(18px,3vh,28px)}
 .desk__send{display:inline-flex;align-items:center;gap:.7em;font-weight:800}
 .desk__send svg{width:34px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transition:transform .5s var(--ease-out)}
 .desk__send:hover svg{transform:translateX(5px)}
@@ -504,7 +504,7 @@ body{overflow-x:clip}
 @media (max-width:900px){
   .desk__g{display:flex;flex-direction:column;gap:28px}
   .desk__copy{display:contents}
-  .desk__c1,.desk__c2{order:1}.board{order:2}.desk__right{order:3;padding-top:90px}.desk__go{order:4}
+  .desk__c1,.desk__c2{order:1}.board{order:2}.desk__right{order:3;padding-top:90px}
   .pad{max-width:none}
   .lamp{width:110px}
   .sheet{transform:none}.pad:hover .sheet,.pad:focus-within .sheet{transform:none}
@@ -869,12 +869,6 @@ a.pg-card:hover{border-color:var(--lacquer);transform:translateY(-3px)}
         <div class="board__g board__you"><small>Your time</small><div class="board__f" data-board="you"></div></div>
         <div class="board__g"><small>Brief</small><div class="board__f" data-board="no"></div></div>
       </div>
-      <div class="desk__go">
-        <button class="btn desk__send" type="submit" form="briefForm"><span>Send the brief</span>
-          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h28l9-5v10l-9-5"/></svg></button>
-        <p class="desk__note">We reply within two working days.</p>
-        <p class="desk__msg" role="status" aria-live="polite"></p>
-      </div>
     </div>
     <div class="desk__right">
       <div class="pad">
@@ -911,6 +905,12 @@ a.pg-card:hover{border-color:var(--lacquer);transform:translateY(-3px)}
           <text x="132" y="21.5" font-size="12" font-weight="800" fill="#F2F2F0" font-family="Bricolage Grotesque,Arial,sans-serif" letter-spacing="1">13</text>
           <rect x="256" y="7.5" width="26" height="19" fill="#C4C9CE"/><rect x="261" y="7.5" width="2.5" height="19" fill="#959BA1"/><rect x="273" y="7.5" width="2.5" height="19" fill="#959BA1"/>
           <rect x="282" y="7.5" width="44" height="19" rx="6" fill="#F4737E"/></svg></div>
+        <div class="desk__go">
+          <button class="btn desk__send" type="submit" form="briefForm"><span>Send the brief</span>
+          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h28l9-5v10l-9-5"/></svg></button>
+        <p class="desk__note">We reply within two working days.</p>
+        <p class="desk__msg" role="status" aria-live="polite"></p>
+      </div>
         <div class="done" id="briefDone" hidden tabindex="-1">
           <p class="eyebrow">Brief received</p>
           <h3>Thank you<span data-done-name></span>.<br><em>It&rsquo;s on its way.</em></h3>

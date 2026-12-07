@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/home.css?v=5">
+<link rel="stylesheet" href="/assets/css/home.css?v=6">
 <link rel="stylesheet" href="/assets/css/atm.css?v=20">
 <link rel="stylesheet" href="/assets/css/site-fixes.css?v=1">
 </head>
@@ -251,12 +251,6 @@
         <div class="board__g board__you"><small>Your time</small><div class="board__f" data-board="you"></div></div>
         <div class="board__g"><small>Brief</small><div class="board__f" data-board="no"></div></div>
       </div>
-      <div class="desk__go">
-        <button class="btn desk__send" type="submit" form="briefForm"><span>Send the brief</span>
-          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h28l9-5v10l-9-5"/></svg></button>
-        <p class="desk__note">We reply within two working days.</p>
-        <p class="desk__msg" role="status" aria-live="polite"></p>
-      </div>
     </div>
     <div class="desk__right">
       <div class="pad">
@@ -293,6 +287,12 @@
           <text x="132" y="21.5" font-size="12" font-weight="800" fill="#F2F2F0" font-family="Bricolage Grotesque,Arial,sans-serif" letter-spacing="1">13</text>
           <rect x="256" y="7.5" width="26" height="19" fill="#C4C9CE"/><rect x="261" y="7.5" width="2.5" height="19" fill="#959BA1"/><rect x="273" y="7.5" width="2.5" height="19" fill="#959BA1"/>
           <rect x="282" y="7.5" width="44" height="19" rx="6" fill="#F4737E"/></svg></div>
+        <div class="desk__go">
+          <button class="btn desk__send" type="submit" form="briefForm"><span>Send the brief</span>
+          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h28l9-5v10l-9-5"/></svg></button>
+        <p class="desk__note">We reply within two working days.</p>
+        <p class="desk__msg" role="status" aria-live="polite"></p>
+      </div>
         <div class="done" id="briefDone" hidden tabindex="-1">
           <p class="eyebrow">Brief received</p>
           <h3>Thank you<span data-done-name></span>.<br><em>It&rsquo;s on its way.</em></h3>
