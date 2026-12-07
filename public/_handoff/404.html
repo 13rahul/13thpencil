@@ -379,12 +379,14 @@ body{overflow-x:clip}
 .desk__lede{font-family:var(--f-display);font-size:clamp(1.02rem,1.25vw,1.15rem);line-height:1.6;color:#B5B5B5;margin:0 0 1.3em;max-width:34ch}
 .desk__mail{font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:#F7F5F2;border-bottom:2px solid var(--coral);padding-bottom:.12em}
 .desk__work{margin-top:.3em}
-.desk__go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(18px,3vh,28px)}
-.desk__send{display:inline-flex;align-items:center;gap:.7em;font-weight:800}
-.desk__send svg{width:34px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transition:transform .5s var(--ease-out)}
+.desk__go{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:clamp(12px,2vh,18px) 0 0;padding-top:clamp(12px,1.8vh,16px);border-top:1.5px dashed #C9C9C9}
+.desk__send{appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;padding:.1em .15em;font-family:var(--hand);font-weight:700;font-size:1.55rem;line-height:1.1;color:var(--mark);transform:rotate(-1.2deg);transition:color .25s,transform .25s}
+.desk__send:hover{color:#C93C4B;transform:rotate(-2.4deg)}
+.desk__send:focus-visible{outline:2px dashed var(--mark);outline-offset:4px}
+.desk__send svg{width:30px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transition:transform .45s var(--ease-out)}
 .desk__send:hover svg{transform:translateX(5px)}
-.desk__note{margin:0;font-family:var(--f-display);font-size:.86rem;color:#8F8F8F}
-.desk__msg{flex-basis:100%;margin:0;font-family:var(--f-display);font-size:.95rem;color:var(--coral)}
+.desk__note{margin:0;font-family:var(--hand);font-weight:500;font-size:1.08rem;line-height:1.2;color:#A3A3A3}
+.desk__msg{flex-basis:100%;margin:.15em 0 0;font-family:var(--hand);font-weight:700;font-size:1.12rem;color:var(--mark)}
 .desk.sent .desk__go{display:none}
 
 /* flip boards */
